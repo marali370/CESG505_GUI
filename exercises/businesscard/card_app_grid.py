@@ -3,7 +3,7 @@
 
 # grid will align the widget boxes
 
-from PyQt6.QtWidgets import QWidget, QLabel, QLineEdit, QFrame, QHBoxLayout, QVBoxLayout, QGridLayout, QPushButton
+from PyQt6.QtWidgets import QWidget, QLabel, QLineEdit, QFrame, QHBoxLayout, QVBoxLayout, QGridLayout, QPushButton, QTextBrowser
 
 
 class CardApp(QFrame):
@@ -27,39 +27,73 @@ class CardApp(QFrame):
         LB_name = QLabel("Name:")
         lyt.addWidget(LB_name, 0, 0)
 
-        LE_name = QLineEdit()
-        lyt.addWidget(LE_name, 0, 1)
+        self.LE_name = QLineEdit()
+        lyt.addWidget(self.LE_name, 0, 1)
 
         # SECOND ROW
         LB_address = QLabel("Address:")
         lyt.addWidget(LB_address, 1, 0)
 
-        LE_address = QLineEdit()
-        lyt.addWidget(LE_address, 1, 1)
+        self.LE_address = QLineEdit()
+        lyt.addWidget(self.LE_address, 1, 1)
 
         # FOURTH ROW
         LB_zip = QLabel("Zip:")
         lyt.addWidget(LB_zip, 3, 0)
 
-        LE_zip = QLineEdit()
-        lyt.addWidget(LE_zip, 3, 1)
+        self.LE_zip = QLineEdit()
+        lyt.addWidget(self.LE_zip, 3, 1)
 
         # THIRD ROW
         LB_city = QLabel("City:")
         lyt.addWidget(LB_city, 2, 0)
 
-        LE_city = QLineEdit()
-        lyt.addWidget(LE_city, 2, 1)
+        self.LE_city = QLineEdit()
+        lyt.addWidget(self.LE_city, 2, 1)
 
         # FIFTH ROW
         LB_phone = QLabel("Phone:")
         lyt.addWidget(LB_phone, 4, 0)
 
-        LE_phone = QLineEdit()
-        lyt.addWidget(LE_phone, 4, 1)
+        self.LE_phone = QLineEdit()
+        lyt.addWidget(self.LE_phone, 4, 1)
 
+        # add a viewer
+        self.viewer = QTextBrowser()
+        lyt.addWidget(self.viewer, 0, 2, 6, 1) # row, column, rows deep, columns wide
+
+        # need push button to connect to widget
         PB_print = QPushButton("Print")
         lyt.addWidget(PB_print, 5, 0, 1, 2)
 
+        PB_print.clicked.connect(self.on_print_clicked)
+        self.LE_name.textEdited.connect(self.on_print_clicked) # could use textFinished could have to hit enter for it to update, better for calculations situations, etc
+        self.LE_address.textEdited.connect(self.on_print_clicked)
+        self.LE_city.textEdited.connect(self.on_print_clicked)
+        self.LE_zip.textEdited.connect(self.on_print_clicked)
+        self.LE_phone.textEdited.connect(self.on_print_clicked)
+
+
     def set_defaults(self):
         pass
+
+    def on_print_clicked(self):
+        # print("print button clicked") # test that button is actually being clicked
+        """
+        collect info from objects
+        print it
+        make all LE function self. so that the print function can access that information that is typed in
+        """
+        name = self.LE_name.text()
+        address = self.LE_address.text()
+        city = self.LE_city.text()
+        zip = self.LE_zip.text()
+        phone = self.LE_phone.text()
+        card = f"""
+        Name:    {name}
+        Address: {address}
+        City:    {city}, {zip}
+        Phone:   {phone}
+        """
+        # print(card)
+        self.viewer.setText(card)

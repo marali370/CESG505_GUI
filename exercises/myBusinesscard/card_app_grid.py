@@ -3,7 +3,8 @@
 
 # grid will align the widget boxes
 
-from PyQt6.QtWidgets import QWidget, QLabel, QLineEdit, QFrame, QHBoxLayout, QVBoxLayout, QGridLayout, QPushButton, QTextBrowser
+from PyQt6.QtWidgets import QWidget, QLabel, QLineEdit, QFrame, QHBoxLayout, QVBoxLayout, QGridLayout, QPushButton, \
+    QTextBrowser, QComboBox
 
 
 class CardApp(QFrame):
@@ -65,13 +66,41 @@ class CardApp(QFrame):
         self.LE_email = QLineEdit()
         lyt.addWidget(self.LE_email, 5, 1)
 
+        # SEVENTH ROW
+        LB_date = QLabel("Date:")
+        lyt.addWidget(LB_date, 6, 0)
+
+        self.LE_date = QComboBox()
+        date = [str(day) for day in range(1, 32)]
+        self.LE_date.addItems(date)
+        lyt.addWidget(self.LE_date, 6, 1)
+
+
+        # EIGHTH ROW
+        LB_month = QLabel("Month:")
+        lyt.addWidget(LB_month, 7, 0)
+
+        self.LE_month = QComboBox()
+        month = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+        self.LE_month.addItems(month)
+        lyt.addWidget(self.LE_month, 7, 1)
+
+        # NINTH ROW
+        LB_year = QLabel("Year:")
+        lyt.addWidget(LB_year, 8, 0)
+
+        self.LE_year = QComboBox()
+        year = [str(year) for year in range(1900, 2027)]
+        self.LE_year.addItems(year)
+        lyt.addWidget(self.LE_year, 8, 1)
+
         # add a viewer
         self.viewer = QTextBrowser()
-        lyt.addWidget(self.viewer, 0, 2, 7, 1) # row, column, rows deep, columns wide
+        lyt.addWidget(self.viewer, 0, 2, 10, 1) # row, column, rows deep, columns wide
 
         # need push button to connect to widget
         PB_print = QPushButton("Print")
-        lyt.addWidget(PB_print, 6, 0, 1, 2)
+        lyt.addWidget(PB_print, 9, 0, 1, 2)
 
         PB_print.clicked.connect(self.on_print_clicked)
         self.LE_name.textEdited.connect(self.on_print_clicked) # could use textFinished could have to hit enter for it to update, better for calculations situations, etc
@@ -98,12 +127,16 @@ class CardApp(QFrame):
         zip = self.LE_zip.text()
         phone = self.LE_phone.text()
         email = self.LE_email.text()
+        date = self.LE_date.currentText()
+        month = self.LE_month.currentText()
+        year = self.LE_year.currentText()
         card = f"""
         Name:    {name}
         Address: {address}
         City:    {city}, {zip}
         Phone:   {phone}
         Email:   {email}
+        DOB:     {date}-{month}-{year}
         """
         # print(card)
         self.viewer.setText(card)

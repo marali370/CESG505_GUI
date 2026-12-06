@@ -1,4 +1,4 @@
-#peters files
+#peters file
 from PyQt6.QtWidgets import QFrame, QLabel, QLineEdit, QGridLayout, QPushButton, QTextBrowser
 
 

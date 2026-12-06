@@ -1,3 +1,4 @@
+#peters files
 import sys
 from PyQt6.QtWidgets import QApplication
 # from card_app import CardApp

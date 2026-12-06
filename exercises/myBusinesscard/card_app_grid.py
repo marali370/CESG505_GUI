@@ -58,13 +58,20 @@ class CardApp(QFrame):
         self.LE_phone = QLineEdit()
         lyt.addWidget(self.LE_phone, 4, 1)
 
+        # SIXTH ROW
+        LB_email = QLabel("Email:")
+        lyt.addWidget(LB_email, 5, 0)
+
+        self.LE_email = QLineEdit()
+        lyt.addWidget(self.LE_email, 5, 1)
+
         # add a viewer
         self.viewer = QTextBrowser()
-        lyt.addWidget(self.viewer, 0, 2, 6, 1) # row, column, rows deep, columns wide
+        lyt.addWidget(self.viewer, 0, 2, 7, 1) # row, column, rows deep, columns wide
 
         # need push button to connect to widget
         PB_print = QPushButton("Print")
-        lyt.addWidget(PB_print, 5, 0, 1, 2)
+        lyt.addWidget(PB_print, 6, 0, 1, 2)
 
         PB_print.clicked.connect(self.on_print_clicked)
         self.LE_name.textEdited.connect(self.on_print_clicked) # could use textFinished could have to hit enter for it to update, better for calculations situations, etc
@@ -72,6 +79,7 @@ class CardApp(QFrame):
         self.LE_city.textEdited.connect(self.on_print_clicked)
         self.LE_zip.textEdited.connect(self.on_print_clicked)
         self.LE_phone.textEdited.connect(self.on_print_clicked)
+        self.LE_email.textEdited.connect(self.on_print_clicked)
 
 
     def set_defaults(self):
@@ -89,11 +97,13 @@ class CardApp(QFrame):
         city = self.LE_city.text()
         zip = self.LE_zip.text()
         phone = self.LE_phone.text()
+        email = self.LE_email.text()
         card = f"""
         Name:    {name}
         Address: {address}
         City:    {city}, {zip}
         Phone:   {phone}
+        Email:   {email}
         """
         # print(card)
         self.viewer.setText(card)

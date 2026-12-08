@@ -6,6 +6,8 @@
 from PyQt6.QtWidgets import QWidget, QLabel, QLineEdit, QFrame, QHBoxLayout, QVBoxLayout, QGridLayout, QPushButton, \
     QTextBrowser, QComboBox
 
+from PyQt6.QtCore import QDate, QDateTime
+
 
 class CardApp(QFrame):
 
@@ -75,7 +77,6 @@ class CardApp(QFrame):
         self.LE_date.addItems(date)
         lyt.addWidget(self.LE_date, 6, 1)
 
-
         # EIGHTH ROW
         LB_month = QLabel("Month:")
         lyt.addWidget(LB_month, 7, 0)
@@ -94,14 +95,23 @@ class CardApp(QFrame):
         self.LE_year.addItems(year)
         lyt.addWidget(self.LE_year, 8, 1)
 
+        # TENTH ROW
+        LB_age = QLabel("Age:")
+        lyt.addWidget(LB_age, 9, 0)
+
+        self.LE_age = QLineEdit()
+        self.LE_age.setReadOnly(True)
+        lyt.addWidget(self.LE_age, 9, 1)
+
         # add a viewer
         self.viewer = QTextBrowser()
         lyt.addWidget(self.viewer, 0, 2, 10, 1) # row, column, rows deep, columns wide
 
         # need push button to connect to widget
         PB_print = QPushButton("Print")
-        lyt.addWidget(PB_print, 9, 0, 1, 2)
+        lyt.addWidget(PB_print, 10, 0, 1, 2)
 
+        #calculate print button to text entered
         PB_print.clicked.connect(self.on_print_clicked)
         self.LE_name.textEdited.connect(self.on_print_clicked) # could use textFinished could have to hit enter for it to update, better for calculations situations, etc
         self.LE_address.textEdited.connect(self.on_print_clicked)
@@ -109,6 +119,12 @@ class CardApp(QFrame):
         self.LE_zip.textEdited.connect(self.on_print_clicked)
         self.LE_phone.textEdited.connect(self.on_print_clicked)
         self.LE_email.textEdited.connect(self.on_print_clicked)
+        self.LE_age.textEdited.connect(self.on_print_clicked)
+
+        # connect date to calculate_age
+        self.LE_date.currentTextChanged.connect(self.calculate_age)
+        self.LE_month.currentTextChanged.connect(self.calculate_age)
+        self.LE_year.currentTextChanged.connect(self.calculate_age)
 
 
     def set_defaults(self):
@@ -130,13 +146,53 @@ class CardApp(QFrame):
         date = self.LE_date.currentText()
         month = self.LE_month.currentText()
         year = self.LE_year.currentText()
+        age = self.LE_age.text()
         card = f"""
         Name:    {name}
         Address: {address}
         City:    {city}, {zip}
         Phone:   {phone}
         Email:   {email}
-        DOB:     {date}-{month}-{year}
+        Age:     {age}
         """
         # print(card)
         self.viewer.setText(card)
+
+    def calculate_age(self):
+        """
+        To get this function, I entered this code before the age calculation edits and said that
+        I wanted to calculate age using the Qt Datetime package and have the results show up in the
+        viewer in the application rather than as a result in the console.
+        :return:
+        """
+        # Get the selected date, month and year
+        day = int(self.LE_date.currentText())
+        month_name = self.LE_month.currentText()
+        year = int(self.LE_year.currentText())
+
+        # Convert month name into month number
+        month = [
+                    "January", "February", "March", "April",
+                    "May", "June", "July", "August",
+                    "September", "October", "November", "December"
+                ].index(month_name) + 1
+
+        # Create the date of birth
+        dob = QDate(year, month, day)
+
+        # Check whether the date is valid
+        if not dob.isValid():
+            print("Invalid date of birth!")
+            return
+
+        # Calculate age
+        today = QDate.currentDate()
+        age = dob.daysTo(today)
+
+        # Convert days into years
+        age = today.year() - dob.year()
+
+        if (today.month(), today.day()) < (dob.month(), dob.day()):
+            age -= 1
+
+        self.LE_age.setText(str(age))
